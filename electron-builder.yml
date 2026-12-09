@@ -1,0 +1,39 @@
+appId: in.aaautospares.billing
+productName: AA Auto Spares Billing
+copyright: Copyright © AA Auto Spares
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - out/**/*
+  - package.json
+
+# Database migrations ship next to the app so upgrades can update the database safely.
+extraResources:
+  - from: src/main/db/migrations
+    to: migrations
+
+# The SQLite driver is a native module and must live outside the app archive.
+asarUnpack:
+  - node_modules/better-sqlite3/**
+
+npmRebuild: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: AA-Auto-Spares-Billing-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: AA Auto Spares Billing
+  # Never delete the shop's data when the app is uninstalled or upgraded.
+  deleteAppDataOnUninstall: false
