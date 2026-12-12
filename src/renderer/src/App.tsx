@@ -9,7 +9,15 @@ import { HomePage } from './pages/HomePage'
 import { ProductsPage } from './pages/ProductsPage'
 import { CategoriesBrandsPage } from './pages/CategoriesBrandsPage'
 import { SettingsPage } from './pages/SettingsPage'
-import { ComingSoonPage } from './pages/ComingSoonPage'
+import { PartiesPage } from './pages/PartiesPage'
+import { PartyLedgerPage } from './pages/PartyLedgerPage'
+import { NewBillPage } from './pages/NewBillPage'
+import { BillsPage } from './pages/BillsPage'
+import { BillViewPage } from './pages/BillViewPage'
+import { NewPurchasePage } from './pages/NewPurchasePage'
+import { PurchasesPage, PurchaseViewPage } from './pages/PurchasesPage'
+import { StockPage } from './pages/StockPage'
+import { PaymentsPage } from './pages/PaymentsPage'
 import { useIdleLock } from './lib/useIdleLock'
 
 export default function App() {
@@ -41,14 +49,19 @@ export default function App() {
           <Route path="products" element={<ProductsPage />} />
           <Route path="categories" element={<CategoriesBrandsPage />} />
           <Route path="settings" element={<SettingsPage />} />
-          <Route path="sales/new" element={<ComingSoonPage title="New Bill" />} />
-          <Route path="sales" element={<ComingSoonPage title="Bills" />} />
-          <Route path="purchases/new" element={<ComingSoonPage title="New Purchase" />} />
-          <Route path="purchases" element={<ComingSoonPage title="Purchases" />} />
-          <Route path="stock" element={<ComingSoonPage title="Stock" />} />
-          <Route path="customers" element={<ComingSoonPage title="Customers" />} />
-          <Route path="vendors" element={<ComingSoonPage title="Vendors" />} />
-          <Route path="payments" element={<ComingSoonPage title="Payments" />} />
+          <Route path="sales/new" element={<NewBillPage key="new" />} />
+          <Route path="sales/:id/edit" element={<NewBillPage />} />
+          <Route path="sales/:id" element={<BillViewPage />} />
+          <Route path="sales" element={<BillsPage />} />
+          <Route path="purchases/new" element={<NewPurchasePage />} />
+          <Route path="purchases/:id" element={<PurchaseViewPage />} />
+          <Route path="purchases" element={<PurchasesPage />} />
+          <Route path="stock" element={<StockPage />} />
+          <Route path="customers/:id" element={<PartyLedgerPage type="customer" />} />
+          <Route path="customers" element={<PartiesPage type="customer" key="customer" />} />
+          <Route path="vendors/:id" element={<PartyLedgerPage type="vendor" />} />
+          <Route path="vendors" element={<PartiesPage type="vendor" key="vendor" />} />
+          <Route path="payments" element={<PaymentsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

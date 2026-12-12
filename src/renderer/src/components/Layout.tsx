@@ -16,13 +16,11 @@ import {
   Wallet
 } from 'lucide-react'
 import { cn } from '@renderer/lib/utils'
-import { Badge } from './ui'
 
 interface NavItem {
   to: string
   label: string
   icon: ComponentType<{ className?: string }>
-  soon?: boolean
 }
 
 const groups: { title: string; items: NavItem[] }[] = [
@@ -30,24 +28,24 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: 'Sales',
     items: [
-      { to: '/sales/new', label: 'New Bill', icon: Plus, soon: true },
-      { to: '/sales', label: 'Bills', icon: Receipt, soon: true }
+      { to: '/sales/new', label: 'New Bill', icon: Plus },
+      { to: '/sales', label: 'Bills', icon: Receipt }
     ]
   },
   {
     title: 'Purchases',
     items: [
-      { to: '/purchases/new', label: 'New Purchase', icon: ShoppingCart, soon: true },
-      { to: '/purchases', label: 'Purchases', icon: FileText, soon: true }
+      { to: '/purchases/new', label: 'New Purchase', icon: ShoppingCart },
+      { to: '/purchases', label: 'Purchases', icon: FileText }
     ]
   },
-  { title: 'Stock', items: [{ to: '/stock', label: 'Stock', icon: Boxes, soon: true }] },
+  { title: 'Stock', items: [{ to: '/stock', label: 'Stock', icon: Boxes }] },
   {
     title: 'Parties',
     items: [
-      { to: '/customers', label: 'Customers', icon: Users, soon: true },
-      { to: '/vendors', label: 'Vendors', icon: Truck, soon: true },
-      { to: '/payments', label: 'Payments', icon: Wallet, soon: true }
+      { to: '/customers', label: 'Customers', icon: Users },
+      { to: '/vendors', label: 'Vendors', icon: Truck },
+      { to: '/payments', label: 'Payments', icon: Wallet }
     ]
   },
   {
@@ -102,7 +100,6 @@ export function Layout({ username, onLogout }: { username: string; onLogout: () 
                 >
                   <item.icon className="size-4" />
                   <span className="flex-1">{item.label}</span>
-                  {item.soon && <Badge className="px-1.5 text-[10px]">soon</Badge>}
                 </NavLink>
               ))}
             </div>

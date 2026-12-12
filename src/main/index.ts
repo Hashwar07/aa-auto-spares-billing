@@ -148,6 +148,7 @@ if (!app.requestSingleInstanceLock()) {
       version: app.getVersion(),
       dbPath: paths.dbFile,
       backupFolder: paths.backupDir,
+      billsFolder: join(app.getPath('documents'), 'AA Auto Spares Bills'),
       log
     })
     log(`App started v${app.getVersion()}`)

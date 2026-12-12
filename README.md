@@ -5,7 +5,7 @@ billing, purchases, stock, payments and reports on one laptop, with no monthly f
 
 The full plan (SRS) is in [docs/SRS.md](docs/SRS.md).
 
-## Version 0.1.0 – foundation
+## Version 0.2.0 – daily billing
 
 | Area | Status |
 | --- | --- |
@@ -15,7 +15,14 @@ The full plan (SRS) is in [docs/SRS.md](docs/SRS.md).
 | Backup (daily on close, Backup now, second folder, before updates) | Working |
 | Database: all 29 tables and migrations | Done |
 | Core rules: paise, rounding, amount in words, bill totals, numbering, average cost, stock check | Done, with tests |
-| Purchases, billing, stock, customers, vendors, payments | Next (Phase 1) |
+| Customers and vendors with balances and ledgers | Working |
+| Purchase entry (GST or non-GST bill, transport, serial numbers, payment) | Working |
+| Stock list, stock history, stock adjustment | Working |
+| Billing: Bill of Supply, drafts, discounts, serial numbers, credit, cancel | Working |
+| Bill print and PDF (A4, composition declaration, amount in words) | Working |
+| Payments in and out, oldest dues settled first | Working |
+| Home: today's sales, cash received, month profit, dues, stock value | Working |
+| Reports, quotations, returns, expenses, WhatsApp, Excel | Next (Phase 2) |
 
 ## Get the Windows installer
 

@@ -191,6 +191,7 @@ export const purchase = sqliteTable(
     otherChargesPaise: integer('other_charges_paise').notNull().default(0),
     roundOffPaise: integer('round_off_paise').notNull().default(0),
     totalPaise: integer('total_paise').notNull().default(0),
+    paidPaise: integer('paid_paise').notNull().default(0),
     status: text('status', { enum: ['draft', 'final', 'cancelled'] }).notNull().default('draft'),
     cancelReason: text('cancel_reason'),
     notes: text('notes').notNull().default(''),

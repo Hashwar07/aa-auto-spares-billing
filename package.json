@@ -1,7 +1,7 @@
 {
   "name": "aa-auto-spares-billing",
   "productName": "AA Auto Spares Billing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline billing and inventory app for AA Auto Spares",
   "main": "./out/main/index.js",
   "author": "AA Auto Spares",
